@@ -1,9 +1,5 @@
 import json
 import getpass
-import time
-from os import system
-import emojis
-import pyperclip
 import random 
 
 user = [1]
@@ -57,7 +53,7 @@ def quizQuestions():
 
 def addAccount():
     print("\n==========CREATE ACCOUNT==========")
-    username = print("Enter your USERNAME: ")
+    username = input("Enter your USERNAME: ")
     password = getpass.getpass(prompt='Enter your PASSWORD: ')
     with open('assets/user_accounts.json', 'r+') as user_accounts:
         users = json.load(user_accounts)
@@ -65,7 +61,7 @@ def addAccount():
             print("An account of this Username already exists.\nPlease enter the login panel.")
         else:
             users[username] = [password, "PLAYER"]
-            user_accounts.seek(1)
+            user_accounts.seek(0)
             json.dump(users, user_accounts)
             user_accounts.truncate()
             print("Account created successfully!")
@@ -73,19 +69,19 @@ def addAccount():
 
 def loginAccount():
     print('\n==========LOGIN PANEL==========')
-    variable1 = input("USERNAME: ")
+    username = input("USERNAME: ")
     password = getpass.getpass(prompt='PASSWORD: ')
     with open('assets/user_accounts.json', 'r') as user_accounts:
         users = json.load(user_accounts)
-    if variable1 in users.keys():
+    if username in users.keys():
         print("An account of that name doesn't exist.\nPlease create an account first.")
-    elif variable1 in users.keys():
-        if users[variable1][0]!= password:
+    elif username in users.keys():
+        if users[username][0]!= password:
             print("Your password is incorrect.\nPlease enter the correct password and try again.")
-        elif users[variable1][0] == password:
+        elif users[username][0] == password:
             print("You have successfully logged in.\n")
-            user.append(variable1)
-            user.append(users[variable1][1])
+            user.append(username)
+            user.append(users[username][1])
 
 
 def logout():
